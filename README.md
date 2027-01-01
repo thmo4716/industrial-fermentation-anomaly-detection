@@ -59,11 +59,14 @@ The channels were complementary: 13 events detected by both, five by the primary
 
 ## Interactive Fermentation Monitoring Dashboard
 
+
+![Industrial fermentation monitoring and anomaly diagnosis](docs/publication/figures/dashboard-demo.gif)
+
+*Progressive replay of independent fermentation batch 116,
+demonstrating anomaly detection, ensemble alarm escalation,
+and process variable contribution analysis.*
+
 The Streamlit application provides progressive batch replay, anomaly detection, ensemble confirmation, process diagnostics, and retrospective batch assessment.
-
-
-
-
 
 ## Online Anomaly Detection
 
