@@ -34,7 +34,7 @@ The primary detector met the event sensitivity target but exceeded both aggregat
 
 
 
-!\[Grouped bars showing the count of new fault events detected by each monitoring channel for aeration, back pressure, substrate, base and coolant faults](docs/publication/figures/fault-detection.png)
+![Grouped bars showing the count of new fault events detected by each monitoring channel for aeration, back pressure, substrate, base and coolant faults](docs/publication/figures/fault-detection.png)
 
 
 
@@ -44,7 +44,7 @@ The channels were complementary: 13 events detected by both, five by the primary
 
 ## Monitoring architecture
 
-!\[System schematic showing canonical telemetry branching to the raw dense AE, frozen residual ensemble, recipe diagnostic and completed-batch PCA, then the read-only dashboard](docs/publication/figures/architecture.png)
+![System schematic showing canonical telemetry branching to the raw dense AE, frozen residual ensemble, recipe diagnostic and completed-batch PCA, then the read-only dashboard](docs/publication/figures/architecture.png)
 
 
 
@@ -67,25 +67,21 @@ The Streamlit application provides progressive batch replay, anomaly detection, 
 
 ## Online Anomaly Detection
 
-!\[Independent batch fermentation anomaly monitoring](docs/publication/figures/dashboard-independent-replay.png)
+![Independent batch fermentation anomaly monitoring](docs/publication/figures/dashboard-independent-replay.png)
 
 
 
-\*Independent fermentation batch 116 at 101.4 hours. The primary dense autoencoder detects abnormal process behavior, while all three ensemble detectors agree and activate a critical
-
-confirmation alarm. Predictions are generated using frozen models without access to ground-truth fault labels.\*
+\*Independent fermentation batch 116 at 101.4 hours. The primary dense autoencoder detects abnormal process behavior, while all three ensemble detectors agree and activate a critical confirmation alarm. Predictions are generated using frozen models without access to ground-truth fault labels.\*
 
 
 
 ## Explainable AI and Process Diagnostics
 
-!\[Fermentation anomaly contribution analysis](docs/publication/figures/dashboard-independent-diagnostics.png)
+![Fermentation anomaly contribution analysis](docs/publication/figures/dashboard-independent-diagnostics.png)
 
 
 
-\*Feature contribution analysis for the critical alarm transition at 100.8 hours. Off-gas carbon dioxide, oxygen uptake rate, off-gas oxygen, carbon dioxide evolution rate, and temperature provide diagnostic evidence consistent with the simulated aeration
-
-disturbance.\*
+\*Feature contribution analysis for the critical alarm transition at 100.8 hours. Off-gas carbon dioxide, oxygen uptake rate, off-gas oxygen, carbon dioxide evolution rate, and temperature provide diagnostic evidence consistent with the simulated aeration disturbance.\*
 
 
 
