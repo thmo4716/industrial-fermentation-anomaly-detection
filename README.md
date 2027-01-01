@@ -7,11 +7,15 @@
 
 **Version 1.0 research prototype** — independent simulated evaluation completed; full research acceptance criteria were not met. Not a production control or batch-release system.
 
+## 
+
 ## The engineering problem
 
 Industrial fermentation is a dynamic biological process. Changes in feed, oxygen transfer, temperature, and control strategy may be intentional or may indicate a process fault. A useful monitoring system must detect abnormal trajectories early without flooding operators with alarms for legitimate process variation.
 
 This project builds a complete anomaly detection workflow using [IndPenSim](https://doi.org/10.17632/pdnjz7zz5x.1), a simulated 100,000 L fed-batch penicillin benchmark. It compares statistical and ML detectors, selects complementary channels, freezes the research configuration, and evaluates new simulator runs without model refitting.
+
+## 
 
 ## Results at a glance — independent simulated campaign
 
@@ -28,7 +32,11 @@ This project builds a complete anomaly detection workflow using [IndPenSim](http
 
 The primary detector met the event sensitivity target but exceeded both aggregate normal-alarm budgets. The ensemble reduced normal alarm episodes from 64 to 21, passed aggregate criteria, but narrowly missed the operator strategy frequency budget (1.043 episodes/100 h vs 1.0). Retrospective PCA flagged 9/10 faulty batches and 5/15 normal batches; the latter exceeded the ≤20% research target.
 
+
+
 !\[Grouped bars showing the count of new fault events detected by each monitoring channel for aeration, back pressure, substrate, base and coolant faults](docs/publication/figures/fault-detection.png)
+
+
 
 The channels were complementary: 13 events detected by both, five by the primary alone, and two by confirmation alone. All 20 were detected by at least one channel **in a descriptive post hoc comparison**, not a separately validated OR policy. Normal-alarm rates increased compared to the reviewed historical benchmark; the result identifies a cross-strategy robustness limitation, not proven distribution-shift causality.
 
@@ -38,6 +46,8 @@ The channels were complementary: 13 events detected by both, five by the primary
 
 !\[System schematic showing canonical telemetry branching to the raw dense AE, frozen residual ensemble, recipe diagnostic and completed-batch PCA, then the read-only dashboard](docs/publication/figures/architecture.png)
 
+
+
 * **Primary:** dense autoencoder on 20 standardized raw process variables.
 * **Independent confirmation:** AND vote from common-residual PCA, common-residual dense autoencoder and native-residual One-Class SVM.
 * **Recipe diagnostic:** separate reference-based conformance rule; no ensemble vote.
@@ -45,37 +55,35 @@ The channels were complementary: 13 events detected by both, five by the primary
 * **Explainability:** ranked PCA T²/SPE, reconstruction-error contributions, local SVM sensitivity and physical golden-batch deviations. Contributions are diagnostic clues, not validated root causes.
 * **Deployment:** immutable artifact manifests, pointwise/prefix-causal inference, alarm persistence, batch boundaries and missing-support handling.
 
+
+
 ## Interactive Fermentation Monitoring Dashboard
-
-
 
 The Streamlit application provides progressive batch replay, anomaly detection, ensemble confirmation, process diagnostics, and retrospective batch assessment.
 
 
 
-\### Online Anomaly Detection
+
+
+## Online Anomaly Detection
+
+!\[Independent batch fermentation anomaly monitoring](docs/publication/figures/dashboard-independent-replay.png)
 
 
 
-!\[Independent batch fermentation anomaly monitoring](docs/publication/figures/dashboard-independent-replay.webp)
-
-
-
-\*Independent fermentation batch 116 at 101.4 hours. The primary dense autoencoder detects abnormal process behavior, while all three ensemble detectors agree and activate a critical 
+\*Independent fermentation batch 116 at 101.4 hours. The primary dense autoencoder detects abnormal process behavior, while all three ensemble detectors agree and activate a critical
 
 confirmation alarm. Predictions are generated using frozen models without access to ground-truth fault labels.\*
 
 
 
-\### Explainable AI and Process Diagnostics
+## Explainable AI and Process Diagnostics
+
+!\[Fermentation anomaly contribution analysis](docs/publication/figures/dashboard-independent-diagnostics.png)
 
 
 
-!\[Fermentation anomaly contribution analysis](docs/publication/figures/dashboard-independent-diagnostics.webp)
-
-
-
-\*Feature contribution analysis for the critical alarm transition at 100.8 hours. Off-gas carbon dioxide, oxygen uptake rate, off-gas oxygen, carbon dioxide evolution rate, and temperature provide diagnostic evidence consistent with the simulated aeration 
+\*Feature contribution analysis for the critical alarm transition at 100.8 hours. Off-gas carbon dioxide, oxygen uptake rate, off-gas oxygen, carbon dioxide evolution rate, and temperature provide diagnostic evidence consistent with the simulated aeration
 
 disturbance.\*
 
@@ -99,16 +107,20 @@ The dashboard is a research prototype using replayed simulation data and is not 
 
 [Data workflow](docs/publication/DATA_AND_FEATURES.md) · [Architecture and methods](docs/publication/ARCHITECTURE.md) · [Model cards](docs/publication/model_cards/README.md)
 
+## 
+
 ## Quick start
 
 The repository contains research code and configuration; it intentionally does not distribute raw process/Raman data, the MATLAB simulator, generated prediction files, or fitted model binaries. The aggregate reports and figures are readable immediately, subject to the source-use review described in [Data attribution](docs/publication/ATTRIBUTION_AND_RIGHTS.md).
+
+
 
 For an existing, completed local Phase 1–6 repository:
 
 ```bat
 conda activate indpensim
-python -m unittest discover -s tests -p "test\\\_phase6\\\*.py" -v
-python scripts/check\\\_publication.py
+python -m unittest discover -s tests -p "test\\\\\\\_phase6\\\\\\\*.py" -v
+python scripts/check\\\\\\\_publication.py
 ```
 
 For the dashboard (use a separate environment to avoid changes to the scoring environment):
@@ -117,22 +129,26 @@ For the dashboard (use a separate environment to avoid changes to the scoring en
 conda create -n indpensim-dashboard python=3.11 -y
 conda activate indpensim-dashboard
 python -m pip install -r requirements-phase6-dashboard.txt
-python -m streamlit run app/fermentation\\\_monitor.py
+python -m streamlit run app/fermentation\\\\\\\_monitor.py
 ```
 
 The app requires locally generated Phase 6 profile and prediction artifacts; choose an available replay or independent run. A clean public clone will need authorized source data and the earlier phase procedures to generate them. See the [reproducibility guide](docs/publication/REPRODUCIBILITY.md) for the full sequence and version constraints. Do not re-register or recalibrate the completed V1 profile.
+
+## 
 
 ## Repository navigation
 
 |Path|Role|
 |-|-|
 |`src/data/`, `src/features/`|Source handling, batch partitions, feature builders|
-|`src/monitoring/`, `src/ml\\\_monitoring/`|Statistical and ML model development|
-|`src/ensemble\\\_monitoring/`|Voting, alarm policy and explanation|
+|`src/monitoring/`, `src/ml\\\\\\\_monitoring/`|Statistical and ML model development|
+|`src/ensemble\\\\\\\_monitoring/`|Voting, alarm policy and explanation|
 |`src/deployment/`, `app/`|Frozen inference, validation and dashboard|
 |`config/`, `notebooks/`, `tests/`|Reproducible configuration, notebooks 01–20, automated tests|
 |`docs/PHASE2.md` – `docs/PHASE6.md`|Historical execution guides|
 |`docs/publication/`|Current V1 documentation and aggregate evidence|
+
+## 
 
 ## Limitations and responsible use
 
@@ -144,6 +160,8 @@ The app requires locally generated Phase 6 profile and prediction artifacts; cho
 * Do not use anomaly scores for automated process control, product release, safety decisions or root-cause confirmation.
 
 Read the [system model card](docs/publication/model_cards/SYSTEM.md), [limitations and V2 roadmap](docs/publication/ROADMAP.md), and [reference/rights notes](docs/publication/ATTRIBUTION_AND_RIGHTS.md).
+
+## 
 
 ## Citation
 
