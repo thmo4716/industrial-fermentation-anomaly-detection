@@ -15,20 +15,20 @@ This project builds a complete anomaly detection workflow using [IndPenSim](http
 
 ## Results at a glance — independent simulated campaign
 
-| Metric | Primary dense AE | AND confirmation | Recipe diagnostic |
-|---|---:|---:|---:|
-| New fault events detected | **18/20 (90%)** | **15/20 (75%)** | 8/20 (40%) |
-| Median detection latency, detected events only | 24 min | 24 min | 24 min |
-| Normal alarm episodes per 100 eligible hours | 1.86 | **0.61** | 0.00 |
-| Normal eligible observations in alert | 2.62% | **0.61%** | 0.00% |
-| Normal / faulty monitoring coverage | 100% / 100% | 100% / 100% | 100% / 100% |
-| Full online research gate | Not met | Not met | Diagnostic only |
+|Metric|Primary dense AE|AND confirmation|Recipe diagnostic|
+|-|-:|-:|-:|
+|New fault events detected|**18/20 (90%)**|**15/20 (75%)**|8/20 (40%)|
+|Median detection latency, detected events only|24 min|24 min|24 min|
+|Normal alarm episodes per 100 eligible hours|1.86|**0.61**|0.00|
+|Normal eligible observations in alert|2.62%|**0.61%**|0.00%|
+|Normal / faulty monitoring coverage|100% / 100%|100% / 100%|100% / 100%|
+|Full online research gate|Not met|Not met|Diagnostic only|
 
 **25 newly simulated batches • 28,750 observations • 20 fault windows.** Normal cohort: five recipe, five operator, five PAT batches. Fault cohort: two recipe-controlled batches in each of five native fault types.
 
 The primary detector met the event sensitivity target but exceeded both aggregate normal-alarm budgets. The ensemble reduced normal alarm episodes from 64 to 21, passed aggregate criteria, but narrowly missed the operator strategy frequency budget (1.043 episodes/100 h vs 1.0). Retrospective PCA flagged 9/10 faulty batches and 5/15 normal batches; the latter exceeded the ≤20% research target.
 
-![Grouped bars showing the count of new fault events detected by each monitoring channel for aeration, back pressure, substrate, base and coolant faults](docs/publication/figures/fault-detection.png)
+!\[Grouped bars showing the count of new fault events detected by each monitoring channel for aeration, back pressure, substrate, base and coolant faults](docs/publication/figures/fault-detection.png)
 
 The channels were complementary: 13 events detected by both, five by the primary alone, and two by confirmation alone. All 20 were detected by at least one channel **in a descriptive post hoc comparison**, not a separately validated OR policy. Normal-alarm rates increased compared to the reviewed historical benchmark; the result identifies a cross-strategy robustness limitation, not proven distribution-shift causality.
 
@@ -36,34 +36,50 @@ The channels were complementary: 13 events detected by both, five by the primary
 
 ## Monitoring architecture
 
-![System schematic showing canonical telemetry branching to the raw dense AE, frozen residual ensemble, recipe diagnostic and completed-batch PCA, then the read-only dashboard](docs/publication/figures/architecture.png)
+!\[System schematic showing canonical telemetry branching to the raw dense AE, frozen residual ensemble, recipe diagnostic and completed-batch PCA, then the read-only dashboard](docs/publication/figures/architecture.png)
 
-- **Primary:** dense autoencoder on 20 standardized raw process variables.
-- **Independent confirmation:** AND vote from common-residual PCA, common-residual dense autoencoder and native-residual One-Class SVM.
-- **Recipe diagnostic:** separate reference-based conformance rule; no ensemble vote.
-- **Completed-batch assessment:** retrospective PCA using 11 domain-derived features, never an input to real-time decisions.
-- **Explainability:** ranked PCA T²/SPE, reconstruction-error contributions, local SVM sensitivity and physical golden-batch deviations. Contributions are diagnostic clues, not validated root causes.
-- **Deployment:** immutable artifact manifests, pointwise/prefix-causal inference, alarm persistence, batch boundaries and missing-support handling.
+* **Primary:** dense autoencoder on 20 standardized raw process variables.
+* **Independent confirmation:** AND vote from common-residual PCA, common-residual dense autoencoder and native-residual One-Class SVM.
+* **Recipe diagnostic:** separate reference-based conformance rule; no ensemble vote.
+* **Completed-batch assessment:** retrospective PCA using 11 domain-derived features, never an input to real-time decisions.
+* **Explainability:** ranked PCA T²/SPE, reconstruction-error contributions, local SVM sensitivity and physical golden-batch deviations. Contributions are diagnostic clues, not validated root causes.
+* **Deployment:** immutable artifact manifests, pointwise/prefix-causal inference, alarm persistence, batch boundaries and missing-support handling.
 
-## Dashboard
+## Interactive Fermentation Monitoring Dashboard
 
-![Actual local Streamlit historical replay, batch 26 at 91.2 hours, with primary and confirmation states, replay controls and anomaly evidence](docs/publication/figures/dashboard-historical-replay.webp)
+!\[Independent fermentation batch anomaly detection](docs/publication/figures/dashboard-independent-replay.png)
 
-*Actual historical replay screenshot — not a held-out independent result. The dashboard reveals previously computed, causal predictions as a batch progresses. It does not stream live sensors or actuate equipment.*
+
+
+\*Streamlit dashboard demonstrating frozen model inference
+
+and anomaly detection during an independently simulated
+
+industrial fermentation batch. Research use only.\*
+
+
 
 The application supports progressive batch replay, process trends, transition diagnostics, alarm history, completed-batch screening and the independent validation report.
 
+
+
+## Model Explainability
+
+!\[Anomaly feature contribution analysis](docs/publication/figures/dashboard-diagnostics.png)
+
+
+
 ## Project lifecycle
 
-| Phase | Work completed |
-|---|---|
-| 1 · Data engineering | Source CSV schema inspection, correction, validation and exploratory characterization |
-| 2 · Features | Batch-level partitions, golden-batch reference, aligned residuals, temporal and retrospective features |
-| 3 · Statistical baselines | Univariate and recipe monitoring, raw/residual PCA, Hotelling T² and SPE |
-| 4 · ML comparison | Isolation Forest, One-Class SVM, dense AE, LSTM exploration and retrospective models |
-| 5 · Ensemble | Voting and rank fusion, validation-based calibration, alarm management, contribution analysis and selection |
-| 6 · Frozen inference | Manifest-verified scoring, replay parity, Streamlit and independent simulator evaluation |
-| Publication | Reproducibility guide, model cards, independent evaluation, risk and limitation documentation |
+|Phase|Work completed|
+|-|-|
+|1 · Data engineering|Source CSV schema inspection, correction, validation and exploratory characterization|
+|2 · Features|Batch-level partitions, golden-batch reference, aligned residuals, temporal and retrospective features|
+|3 · Statistical baselines|Univariate and recipe monitoring, raw/residual PCA, Hotelling T² and SPE|
+|4 · ML comparison|Isolation Forest, One-Class SVM, dense AE, LSTM exploration and retrospective models|
+|5 · Ensemble|Voting and rank fusion, validation-based calibration, alarm management, contribution analysis and selection|
+|6 · Frozen inference|Manifest-verified scoring, replay parity, Streamlit and independent simulator evaluation|
+|Publication|Reproducibility guide, model cards, independent evaluation, risk and limitation documentation|
 
 [Data workflow](docs/publication/DATA_AND_FEATURES.md) · [Architecture and methods](docs/publication/ARCHITECTURE.md) · [Model cards](docs/publication/model_cards/README.md)
 
@@ -75,8 +91,8 @@ For an existing, completed local Phase 1–6 repository:
 
 ```bat
 conda activate indpensim
-python -m unittest discover -s tests -p "test_phase6*.py" -v
-python scripts/check_publication.py
+python -m unittest discover -s tests -p "test\_phase6\*.py" -v
+python scripts/check\_publication.py
 ```
 
 For the dashboard (use a separate environment to avoid changes to the scoring environment):
@@ -85,34 +101,35 @@ For the dashboard (use a separate environment to avoid changes to the scoring en
 conda create -n indpensim-dashboard python=3.11 -y
 conda activate indpensim-dashboard
 python -m pip install -r requirements-phase6-dashboard.txt
-python -m streamlit run app/fermentation_monitor.py
+python -m streamlit run app/fermentation\_monitor.py
 ```
 
 The app requires locally generated Phase 6 profile and prediction artifacts; choose an available replay or independent run. A clean public clone will need authorized source data and the earlier phase procedures to generate them. See the [reproducibility guide](docs/publication/REPRODUCIBILITY.md) for the full sequence and version constraints. Do not re-register or recalibrate the completed V1 profile.
 
 ## Repository navigation
 
-| Path | Role |
-|---|---|
-| `src/data/`, `src/features/` | Source handling, batch partitions, feature builders |
-| `src/monitoring/`, `src/ml_monitoring/` | Statistical and ML model development |
-| `src/ensemble_monitoring/` | Voting, alarm policy and explanation |
-| `src/deployment/`, `app/` | Frozen inference, validation and dashboard |
-| `config/`, `notebooks/`, `tests/` | Reproducible configuration, notebooks 01–20, automated tests |
-| `docs/PHASE2.md` – `docs/PHASE6.md` | Historical execution guides |
-| `docs/publication/` | Current V1 documentation and aggregate evidence |
+|Path|Role|
+|-|-|
+|`src/data/`, `src/features/`|Source handling, batch partitions, feature builders|
+|`src/monitoring/`, `src/ml\_monitoring/`|Statistical and ML model development|
+|`src/ensemble\_monitoring/`|Voting, alarm policy and explanation|
+|`src/deployment/`, `app/`|Frozen inference, validation and dashboard|
+|`config/`, `notebooks/`, `tests/`|Reproducible configuration, notebooks 01–20, automated tests|
+|`docs/PHASE2.md` – `docs/PHASE6.md`|Historical execution guides|
+|`docs/publication/`|Current V1 documentation and aggregate evidence|
 
 ## Limitations and responsible use
 
-- Simulation, not measured production data; no wet-lab or GMP validation.
-- Independent simulation was attested and checked for obvious reuse, not mathematically proven or externally audited. The full campaign audit console output was not supplied for publication review.
-- 15 normal and 10 faulty independent batches are limited sample sizes; faults are clustered within batches. Confidence intervals resample batches, not timepoints.
-- Fault events are defined from simulator active windows; faults occur only under recipe control in the new cohort. Variable-duration, compound faults and transfer to real instrumentation are untested.
-- Historical benchmark outcomes informed model selection. Never characterize it as an unseen final holdout.
-- Do not use anomaly scores for automated process control, product release, safety decisions or root-cause confirmation.
+* Simulation, not measured production data; no wet-lab or GMP validation.
+* Independent simulation was attested and checked for obvious reuse, not mathematically proven or externally audited. The full campaign audit console output was not supplied for publication review.
+* 15 normal and 10 faulty independent batches are limited sample sizes; faults are clustered within batches. Confidence intervals resample batches, not timepoints.
+* Fault events are defined from simulator active windows; faults occur only under recipe control in the new cohort. Variable-duration, compound faults and transfer to real instrumentation are untested.
+* Historical benchmark outcomes informed model selection. Never characterize it as an unseen final holdout.
+* Do not use anomaly scores for automated process control, product release, safety decisions or root-cause confirmation.
 
 Read the [system model card](docs/publication/model_cards/SYSTEM.md), [limitations and V2 roadmap](docs/publication/ROADMAP.md), and [reference/rights notes](docs/publication/ATTRIBUTION_AND_RIGHTS.md).
 
 ## Citation
 
 This project is a separate analytical study of IndPenSim, not the original simulator. Cite the benchmark dataset (Goldrick, 2019, DOI [10.17632/pdnjz7zz5x.1](https://doi.org/10.17632/pdnjz7zz5x.1)) and its methods paper ([Goldrick et al., 2019](https://doi.org/10.1016/j.compchemeng.2019.05.037)). See [references](docs/publication/ATTRIBUTION_AND_RIGHTS.md) for the foundational simulator paper and the source/redistribution distinctions.
+
