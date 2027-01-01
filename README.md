@@ -47,25 +47,41 @@ The channels were complementary: 13 events detected by both, five by the primary
 
 ## Interactive Fermentation Monitoring Dashboard
 
-!\[Independent fermentation batch anomaly detection](docs/publication/figures/dashboard-independent-replay.png)
+
+
+The Streamlit application provides progressive batch replay, anomaly detection, ensemble confirmation, process diagnostics, and retrospective batch assessment.
 
 
 
-\*Streamlit dashboard demonstrating frozen model inference
-
-and anomaly detection during an independently simulated
-
-industrial fermentation batch. Research use only.\*
+\### Online Anomaly Detection
 
 
 
-The application supports progressive batch replay, process trends, transition diagnostics, alarm history, completed-batch screening and the independent validation report.
+!\[Independent batch fermentation anomaly monitoring](docs/publication/figures/dashboard-independent-replay.webp)
 
 
 
-## Model Explainability
+\*Independent fermentation batch 116 at 101.4 hours. The primary dense autoencoder detects abnormal process behavior, while all three ensemble detectors agree and activate a critical 
 
-!\[Anomaly feature contribution analysis](docs/publication/figures/dashboard-diagnostics.png)
+confirmation alarm. Predictions are generated using frozen models without access to ground-truth fault labels.\*
+
+
+
+\### Explainable AI and Process Diagnostics
+
+
+
+!\[Fermentation anomaly contribution analysis](docs/publication/figures/dashboard-independent-diagnostics.webp)
+
+
+
+\*Feature contribution analysis for the critical alarm transition at 100.8 hours. Off-gas carbon dioxide, oxygen uptake rate, off-gas oxygen, carbon dioxide evolution rate, and temperature provide diagnostic evidence consistent with the simulated aeration 
+
+disturbance.\*
+
+
+
+The dashboard is a research prototype using replayed simulation data and is not qualified for production process control or batch-release decisions.
 
 
 
@@ -91,8 +107,8 @@ For an existing, completed local Phase 1–6 repository:
 
 ```bat
 conda activate indpensim
-python -m unittest discover -s tests -p "test\_phase6\*.py" -v
-python scripts/check\_publication.py
+python -m unittest discover -s tests -p "test\\\_phase6\\\*.py" -v
+python scripts/check\\\_publication.py
 ```
 
 For the dashboard (use a separate environment to avoid changes to the scoring environment):
@@ -101,7 +117,7 @@ For the dashboard (use a separate environment to avoid changes to the scoring en
 conda create -n indpensim-dashboard python=3.11 -y
 conda activate indpensim-dashboard
 python -m pip install -r requirements-phase6-dashboard.txt
-python -m streamlit run app/fermentation\_monitor.py
+python -m streamlit run app/fermentation\\\_monitor.py
 ```
 
 The app requires locally generated Phase 6 profile and prediction artifacts; choose an available replay or independent run. A clean public clone will need authorized source data and the earlier phase procedures to generate them. See the [reproducibility guide](docs/publication/REPRODUCIBILITY.md) for the full sequence and version constraints. Do not re-register or recalibrate the completed V1 profile.
@@ -111,8 +127,8 @@ The app requires locally generated Phase 6 profile and prediction artifacts; cho
 |Path|Role|
 |-|-|
 |`src/data/`, `src/features/`|Source handling, batch partitions, feature builders|
-|`src/monitoring/`, `src/ml\_monitoring/`|Statistical and ML model development|
-|`src/ensemble\_monitoring/`|Voting, alarm policy and explanation|
+|`src/monitoring/`, `src/ml\\\_monitoring/`|Statistical and ML model development|
+|`src/ensemble\\\_monitoring/`|Voting, alarm policy and explanation|
 |`src/deployment/`, `app/`|Frozen inference, validation and dashboard|
 |`config/`, `notebooks/`, `tests/`|Reproducible configuration, notebooks 01–20, automated tests|
 |`docs/PHASE2.md` – `docs/PHASE6.md`|Historical execution guides|
