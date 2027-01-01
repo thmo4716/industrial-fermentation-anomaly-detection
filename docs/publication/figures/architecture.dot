@@ -1,0 +1,26 @@
+digraph architecture {
+ graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.26, ranksep=.40, fontname="DejaVu Sans", labelloc=t, label="Frozen Experiment B monitoring architecture", fontsize=20, fontcolor="#10243b"];
+ node [shape=box, style="rounded,filled", color="#b8c8d8", fillcolor="#f1f5f9", fontname="DejaVu Sans", fontsize=11, fontcolor="#10243b", margin=".15,.09"];
+ edge [color="#7187a0", arrowsize=.65, penwidth=1.25, fontname="DejaVu Sans", fontsize=9, fontcolor="#40536a"];
+ telemetry [label="Canonical telemetry\n20 process variables • 0.2 h/tick", fillcolor="#e1ecf8", color="#84a6ca"];
+ checks [label="Schema, time-grid and availability checks\nPreserved source units; no fault labels"];
+ raw [label="Raw dense autoencoder\n20 standardized features\nMSE reconstruction", fillcolor="#e1ecf8",color="#84a6ca"];
+ ref [label="Frozen elapsed-tick reference\nTraining medians and positive scales"];
+ recipe [label="Recipe conformance\n5 programmed variables; frozen reference",fillcolor="#f3f1e5",color="#c0b78d"];
+ comp [label="Explicit batch completion\nFully observed contiguous telemetry"];
+ pca [label="Common residual PCA\n13 features • T² / SPE",fillcolor="#e0f2ed",color="#8ebeb1"];
+ ae [label="Common residual dense AE\n13 features • reconstruction",fillcolor="#e0f2ed",color="#8ebeb1"];
+ svm [label="Native residual One-Class SVM\n15 features • RBF similarity",fillcolor="#e0f2ed",color="#8ebeb1"];
+ batch [label="11 completed-batch features\nRetrospective PCA • T² / SPE",fillcolor="#ece9f5",color="#b2a7cd"];
+ primary [label="PRIMARY ALERT\nFrozen limit + 3-sample persistence",fillcolor="#d3e5f7",color="#84a6ca"];
+ and [label="AND CONFIRMATION\n3/3 persisted votes\nIndependent alarm management",fillcolor="#d3eee5",color="#8ebeb1"];
+ conform [label="CONFORMANCE DIAGNOSTIC\nNot an ensemble vote",fillcolor="#f3f1e5",color="#c0b78d"];
+ offline [label="END-OF-BATCH ASSESSMENT\nNever an online predictor",fillcolor="#ece9f5",color="#b2a7cd"];
+ ui [label="Read-only Streamlit dashboard and causal replay\nScores • thresholds • contributions • alarm history",fillcolor="#10243b",fontcolor="white",color="#10243b"];
+ telemetry -> checks; checks -> {raw ref recipe comp};
+ ref -> {pca ae svm}; raw -> primary; recipe -> conform; comp -> batch; batch -> offline;
+ {pca ae svm} -> and; {primary and conform offline} -> ui;
+ {rank=same; raw; ref; recipe; comp}
+ {rank=same; pca; ae; svm; batch}
+ {rank=same; primary; and; conform; offline}
+}

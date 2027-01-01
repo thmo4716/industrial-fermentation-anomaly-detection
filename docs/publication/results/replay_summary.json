@@ -1,0 +1,9 @@
+{
+  "historical_runs": [
+    "replay-26",
+    "replay-91"
+  ],
+  "total_checks": 68,
+  "passed": 68,
+  "note": "Two uploaded parity tables, 34/34 each; no per-table batch-ID claim because tables omit batch ID."
+}

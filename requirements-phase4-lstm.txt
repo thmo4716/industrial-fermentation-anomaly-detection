@@ -1,0 +1,3 @@
+# Optional CPU implementation. Requires a Python version supported by TensorFlow.
+# On native Windows use CPU; no CUDA configuration is required.
+tensorflow>=2.16,<2.22

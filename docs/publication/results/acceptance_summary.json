@@ -1,0 +1,15 @@
+{
+  "status": "independent_cohort_research_evaluation",
+  "cohort_size_pass": true,
+  "normal_batches": 15,
+  "fault_batches": 10,
+  "normal_batches_by_strategy": {
+    "operator": 5,
+    "pat": 5,
+    "recipe": 5
+  },
+  "retrospective_gate_pass": false,
+  "retrospective_normal_flag_fraction_all": 0.3333333333333333,
+  "retrospective_fault_flag_fraction_all": 0.9,
+  "warning": "Independence is attested and checked for obvious reuse, not proven; these research gates do not qualify plant control or product release."
+}

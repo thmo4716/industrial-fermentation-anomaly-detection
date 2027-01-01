@@ -1,0 +1,25 @@
+digraph dataflow {
+ graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.24, ranksep=.37, fontname="DejaVu Sans", labelloc=t, label="Historical development and independent validation", fontsize=20, fontcolor="#10243b"];
+ node [shape=box, style="rounded,filled", color="#b8c8d8", fillcolor="#f1f5f9", fontname="DejaVu Sans", fontsize=11, fontcolor="#10243b", margin=".15,.09"];
+ edge [color="#7187a0", arrowsize=.7, penwidth=1.3, fontname="DejaVu Sans", fontsize=9, fontcolor="#40536a"];
+ original [label="Original IndPenSim dataset\n100 batches • 113,935 processed observations",fillcolor="#e1ecf8",color="#84a6ca"];
+ clean [label="Phase 1: header repair, validation, inspection, process Parquet\nPhase 2: canonical column mapping, batch partitions, feature engineering"];
+ split [label="Experiment B • split by complete batch\nNo random observation-level splitting"];
+ train [label="60 normal training batches\n20 per operating strategy",fillcolor="#dfeee8",color="#8ebeb1"];
+ val [label="15 normal calibration batches\n5 per operating strategy",fillcolor="#dfeee8",color="#8ebeb1"];
+ bench [label="15 normal + 10 fault-designated\nPreviously viewed benchmark",fillcolor="#f3f1e5",color="#c0b78d"];
+ fit [label="Training-only reference, scaling,\nstatistical and ML fitting"];
+ cal [label="Normal validation only\nThresholds and alarm policies"];
+ select [label="Phases 3–5: exploratory comparison\nSelect AE, confirmation and batch PCA"];
+ lock [label="Phase 6: frozen profile / hashes\nNo changes after registration",fillcolor="#10243b",fontcolor="white",color="#10243b"];
+ matlab [label="Separate MATLAB campaign\n25 new batches • fresh reference seeds\n15 normal, 10 faulty, 20 fault windows",fillcolor="#e1ecf8",color="#84a6ca"];
+ export [label="Audit exported grids, labels and provenance\nTelemetry and truth separated"];
+ pred [label="Frozen inference\nPredictions saved before evaluation"];
+ truth [label="Simulator truth\nNot a model input",fillcolor="#f3f1e5",color="#c0b78d"];
+ eval [label="Independent labeled research evaluation\nEvent detection, latency, normal alarm burden, batch PCA",fillcolor="#dfeee8",color="#8ebeb1"];
+ original -> clean -> split; split -> {train val bench}; train -> fit; val -> cal; fit -> cal; cal -> select; bench -> select; select -> lock;
+ matlab -> export; export -> pred; export -> truth; lock -> pred; pred -> eval; truth -> eval;
+ {rank=same; train;val;bench}
+ {rank=same; lock; matlab}
+ {rank=same; pred; truth}
+}

@@ -1,0 +1,39 @@
+# Research defaults, not validated manufacturing alarm limits.
+phase2_dir: data/features/phase2
+output_dir: data/models/phase3
+experiments: [A, B]
+pca:
+  explained_variance_target: 0.90
+  max_online_components: 12
+  max_batch_components: 5
+  relative_rank_tol: 1.0e-10
+  constant_sd_tol: 1.0e-12
+calibration:
+  online_quantiles: [0.90, 0.95, 0.975, 0.99, 0.995, 0.999, 1.0]
+  persistence_samples: 3
+  max_episodes_per_100h: 1.0
+  max_alert_row_fraction: 0.01
+  batch_quantiles: [0.80, 0.90, 0.95, 0.99, 1.0]
+  max_alert_batch_fraction: 0.20
+  numeric_floor: 1.0e-12
+recipe:
+  # Optional physical absolute tolerances in ORIGINAL units per channel.
+  # No validated engineering tolerances are available yet. Zero/default means
+  # use Phase 2's positive training-only scale floor and training maximum deviation.
+  absolute_tolerances: {}
+  min_score_threshold: 1.0
+# Predeclared small set (not selected using fault data); duration and cumulative
+# totals are retrospective ONLY. 11 candidates vs 20 independent A training batches.
+batch_candidates:
+  - duration_hr
+  - sugar_feed__cumulative_nominal_l
+  - dissolved_oxygen__batch_mean
+  - dissolved_oxygen__batch_std
+  - our__batch_mean
+  - cer__batch_mean
+  - temperature__batch_std
+  - ph__batch_std
+  - base_flow__batch_mean
+  - cooling_flow__batch_mean
+  - vessel_volume__batch_last
+contribution_top_k: 5

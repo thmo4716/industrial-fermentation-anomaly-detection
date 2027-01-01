@@ -1,0 +1,28 @@
+# Reviewed Phase 5 architecture; register once before new independent data.
+phase5_dir: data/models/phase5
+output_dir: data/models/phase6
+feature_config: config/feature_config.yaml
+experiment: B
+primary: raw_dense
+confirmation: vote_and
+retrospective: batch_pca
+# Recipe is a separate diagnostic, never a vote/gate for primary alerts.
+recipe: recipe
+threads: 2
+explain_top_k: 5
+validation:
+  # Proposed research gates, not plant qualification or GMP acceptance limits.
+  minimum_normal_batches: 15
+  minimum_fault_batches: 10
+  required_normal_strategies: [recipe, operator, pat]
+  minimum_normal_batches_per_strategy: 5
+  minimum_coverage: 0.90
+  max_normal_episodes_per_100h: 1.0
+  max_normal_alert_row_fraction: 0.01
+  enforce_strategy_budgets: true
+  minimum_primary_new_event_fraction: 0.80
+  minimum_confirmation_new_event_fraction: 0.50
+  minimum_batch_fault_flag_fraction: 0.90
+  maximum_batch_normal_flag_fraction: 0.20
+  bootstrap_replicates: 2000
+  bootstrap_seed: 42

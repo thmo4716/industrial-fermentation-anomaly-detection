@@ -1,0 +1,184 @@
+# Source labels preserved; online availability and physical units remain provisional.
+sampling_interval_hr: 0.2
+expected_rows: 113935
+expected_batches: 100
+variables:
+  aeration:
+    source: Aeration rate(Fg:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  agitator:
+    source: Agitator RPM(RPM:RPM)
+    group: constant
+    units: RPM
+    initial_online: false
+  sugar_feed:
+    source: Sugar feed rate(Fs:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  acid_flow:
+    source: Acid flow rate(Fa:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  base_flow:
+    source: Base flow rate(Fb:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  cooling_flow:
+    source: Heating/cooling water flow rate(Fc:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  heating_flow:
+    source: Heating water flow rate(Fh:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  water_injection:
+    source: Water for injection/dilution(Fw:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  head_pressure:
+    source: Air head pressure(pressure:bar)
+    group: manipulated
+    units: bar
+    initial_online: true
+  broth_dump:
+    source: Dumped broth flow(Fremoved:L/h)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  substrate:
+    source: Substrate concentration(S:g/L)
+    group: simulation_state
+    units: g/L
+    initial_online: false
+  dissolved_oxygen:
+    source: Dissolved oxygen concentration(DO2:mg/L)
+    group: candidate_online
+    units: mg/L
+    initial_online: true
+  penicillin:
+    source: Penicillin concentration(P:g/L)
+    group: simulation_state
+    units: g/L
+    initial_online: false
+  vessel_volume:
+    source: Vessel Volume(V:L)
+    group: candidate_online
+    units: L
+    initial_online: true
+  vessel_weight:
+    source: Vessel Weight(Wt:Kg)
+    group: candidate_online
+    units: kg
+    initial_online: true
+  ph:
+    source: pH(pH:pH)
+    group: candidate_online
+    units: pH
+    initial_online: true
+  temperature:
+    source: Temperature(T:K)
+    group: candidate_online
+    units: K
+    initial_online: true
+  generated_heat:
+    source: Generated heat(Q:kJ)
+    group: simulation_state
+    units: kJ
+    initial_online: false
+  co2_offgas:
+    source: carbon dioxide percent in off-gas(CO2outgas:%)
+    group: candidate_online
+    units: '% (source label)'
+    initial_online: true
+  paa_feed:
+    source: PAA flow(Fpaa:PAA flow (L/h))
+    group: manipulated
+    units: L/h
+    initial_online: true
+  paa_offline:
+    source: PAA concentration offline(PAA_offline:PAA (g L^{-1}))
+    group: offline
+    units: g/L (source label)
+    initial_online: false
+  oil_feed:
+    source: Oil flow(Foil:L/hr)
+    group: manipulated
+    units: L/h
+    initial_online: true
+  ammonia_offline:
+    source: NH_3 concentration off-line(NH3_offline:NH3 (g L^{-1}))
+    group: offline
+    units: g/L (source label)
+    initial_online: false
+  our:
+    source: Oxygen Uptake Rate(OUR:(g min^{-1}))
+    group: candidate_online
+    units: g/min (source label)
+    initial_online: true
+  o2_offgas:
+    source: Oxygen in percent in off-gas(O2:O2  (%))
+    group: candidate_online
+    units: '% (source label)'
+    initial_online: true
+  penicillin_offline:
+    source: Offline Penicillin concentration(P_offline:P(g L^{-1}))
+    group: offline
+    units: g/L
+    initial_online: false
+  biomass_offline:
+    source: Offline Biomass concentratio(X_offline:X(g L^{-1}))
+    group: offline
+    units: g/L
+    initial_online: false
+  cer:
+    source: Carbon evolution rate(CER:g/h)
+    group: candidate_online
+    units: g/h (source label)
+    initial_online: true
+  ammonia_shots:
+    source: Ammonia shots(NH3_shots:kgs)
+    group: constant
+    units: kg
+    initial_online: false
+  viscosity_offline:
+    source: Viscosity(Viscosity_offline:centPoise)
+    group: offline
+    units: cP
+    initial_online: false
+metadata:
+  batch: Batch ID
+  time: Time (h)
+  fault_active: Fault reference(Fault_ref:Fault ref)
+  control: 0 - Recipe driven 1 - Operator controlled(Control_ref:Control ref)
+  pat: PAT reference
+  batch_reference: Batch reference(Batch_ref:Batch ref)
+  fault_batch: Fault flag
+temporal:
+  lag_samples:
+  - 1
+  - 5
+  rolling_hours:
+  - 1
+  - 4
+  - 8
+reference:
+  min_batches: 5
+  lower_quantile: 0.05
+  upper_quantile: 0.95
+  scale_floor_fraction: 0.01
+  absolute_scale_floor: 1.0e-08
+
+  scale_floor_fraction_by_variable:
+    acid_flow: 0.25
+    heating_flow: 0.25
+domain:
+  enable_provisional_unit_features: false
+output_dir: data/features/phase2

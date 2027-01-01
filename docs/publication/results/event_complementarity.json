@@ -1,0 +1,9 @@
+{
+  "total_events": 20,
+  "both": 13,
+  "primary_only": 5,
+  "confirmation_only": 2,
+  "neither": 0,
+  "post_hoc_union": 20,
+  "interpretation": "Descriptive pairwise union only; not an evaluated OR alarm policy."
+}

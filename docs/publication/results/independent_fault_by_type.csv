@@ -1,0 +1,16 @@
+candidate,fault_code,fault_type,events,new_alarm_events,detected_events,median_latency_detected_hr,maximum_latency_detected_hr
+raw_dense,1,Aeration,4,4,4,0.4,0.4
+recipe,1,Aeration,4,4,4,0.4,0.4
+vote_and,1,Aeration,4,4,4,0.4,0.4
+raw_dense,2,Back pressure,4,4,4,0.4,0.4
+recipe,2,Back pressure,4,4,4,0.4,0.4
+vote_and,2,Back pressure,4,4,4,0.4,0.4
+raw_dense,3,Substrate feed,6,4,4,0.4,0.6
+recipe,3,Substrate feed,6,0,0,,
+vote_and,3,Substrate feed,6,3,3,0.4,0.6
+raw_dense,4,Base flow,4,4,4,1.6,2.2
+recipe,4,Base flow,4,0,0,,
+vote_and,4,Base flow,4,2,2,0.9,1
+raw_dense,5,Coolant flow,2,2,2,6.4,6.8
+recipe,5,Coolant flow,2,0,0,,
+vote_and,5,Coolant flow,2,2,2,6.3,7.6

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research repository, cite it and the original IndPenSim dataset and papers listed in docs/publication/ATTRIBUTION_AND_RIGHTS.md."
+title: "Industrial Fermentation Anomaly Detection"
+type: software
+authors:
+  - given-names: Thomas
+    family-names: Mooney
+version: "1.0.0"
+abstract: "Research monitoring prototype for simulated industrial penicillin fermentation, with frozen anomaly detection models, causal replay and independent simulated validation. Full research acceptance criteria were not met."
+keywords:
+  - industrial fermentation
+  - anomaly detection
+  - bioprocess analytics
+  - multivariate statistical process control
+  - machine learning
+  - IndPenSim

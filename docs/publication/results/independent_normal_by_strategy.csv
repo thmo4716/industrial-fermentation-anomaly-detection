@@ -1,0 +1,10 @@
+candidate,group,total_batches,total_rows,eligible_rows,coverage,alert_rows,alert_row_fraction,episodes,monitored_hours,episodes_per_100h,flagged_batches
+raw_dense,operator,5,5750,5750,1,248,0.0431304347826,29,1150,2.52173913043,4
+raw_dense,pat,5,5750,5750,1,192,0.0333913043478,29,1150,2.52173913043,3
+raw_dense,recipe,5,5750,5750,1,12,0.00208695652174,6,1150,0.521739130435,4
+vote_and,operator,5,5750,5750,1,57,0.00991304347826,12,1150,1.04347826087,4
+vote_and,pat,5,5750,5750,1,48,0.00834782608696,9,1150,0.782608695652,4
+vote_and,recipe,5,5750,5750,1,0,0,0,1150,0,0
+recipe,operator,5,5750,5750,1,0,0,0,1150,0,0
+recipe,pat,5,5750,5750,1,0,0,0,1150,0,0
+recipe,recipe,5,5750,5750,1,0,0,0,1150,0,0

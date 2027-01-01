@@ -1,0 +1,28 @@
+{
+  "run_id": "independent-01",
+  "historical_batches": 100,
+  "historical_observations": 113935,
+  "normal_batches": 15,
+  "fault_batches": 10,
+  "normal_by_strategy": {
+    "recipe": 5,
+    "operator": 5,
+    "pat": 5
+  },
+  "fault_by_type": {
+    "Aeration": 2,
+    "Back pressure": 2,
+    "Substrate feed": 2,
+    "Base flow": 2,
+    "Coolant flow": 2
+  },
+  "rows": 28750,
+  "duration_hr": 230,
+  "sampling_interval_hr": 0.2,
+  "rows_per_batch": 1150,
+  "normal_monitored_hours": 3450,
+  "fault_designated_monitored_hours": 2300,
+  "fault_windows": 20,
+  "active_fault_rows": 1340,
+  "note": "Campaign design and reported run log; full local campaign audit output not supplied for final document review."
+}

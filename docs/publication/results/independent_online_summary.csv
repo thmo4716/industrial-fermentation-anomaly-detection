@@ -1,0 +1,4 @@
+candidate,normal_coverage,fault_coverage,normal_total_batches,normal_monitored_hours,normal_episodes,normal_episodes_per_100h,normal_alert_row_fraction,normal_flagged_batches,fault_total_batches,fault_flagged_batches,total_events,new_episode_events,detected_events,already_active_events,median_latency_detected_hr
+raw_dense,1,1,15,3450,64,1.85507246377,0.0262028985507,11,10,10,20,18,18,0,0.4
+vote_and,1,1,15,3450,21,0.608695652174,0.00608695652174,8,10,10,20,15,15,0,0.4
+recipe,1,1,15,3450,0,0,0,0,10,4,20,8,8,0,0.4

@@ -1,0 +1,47 @@
+# Phase 4 research defaults. Freeze before evaluating the previously reviewed benchmark.
+phase2_dir: data/features/phase2
+phase3_dir: data/models/phase3
+output_dir: data/models/phase4
+experiments: [A, B]
+seed: 42
+threads: 2
+# Match Phase 3's feature whitelist and alarm policy; verified against its manifest.
+calibration:
+  online_quantiles: [0.90, 0.95, 0.975, 0.99, 0.995, 0.999, 1.0]
+  persistence_samples: 3
+  max_episodes_per_100h: 1.0
+  max_alert_row_fraction: 0.01
+  batch_quantiles: [0.80, 0.90, 0.95, 0.99, 1.0]
+  max_alert_batch_fraction: 0.20
+  numeric_floor: 1.0e-12
+contribution_top_k: 5
+models:
+  online_blocks: [raw, residual, common_residual]
+  online_algorithms: [isolation_forest, one_class_svm, dense_autoencoder]
+  batch_algorithms: [isolation_forest, one_class_svm]
+isolation_forest:
+  max_train_rows: 12000
+  n_estimators: 200
+  max_samples: 256
+one_class_svm:
+  max_train_rows: 4000
+  nu: 0.05
+  gamma: scale
+  cache_size_mb: 256
+dense_autoencoder:
+  max_train_rows: 12000
+  hidden_width: 32
+  bottleneck: 6
+  epochs: 60
+  batch_size: 256
+  learning_rate: 0.001
+  alpha: 0.0001
+lstm_autoencoder:
+  enabled: true
+  blocks: [residual, common_residual]
+  window_samples: 10
+  hidden_units: 8
+  max_train_rows: 12000
+  epochs: 15
+  batch_size: 256
+  learning_rate: 0.001

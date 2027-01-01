@@ -1,0 +1,22 @@
+project:
+  name: industrial-fermentation-anomaly-detection
+  random_seed: 42
+
+data:
+  raw_dir: data/raw
+  process_file: 100_Batches_IndPenSim_V3.csv
+  statistics_file: 100_Batches_IndPenSim_Statistics.csv
+  processed_dir: data/processed/process_parquet
+  inspection_dir: reports/inspection
+  figures_dir: reports/figures
+
+  # Fill these only after reviewing the generated column inventory.
+  batch_column: "Batch ID"
+  time_column: "Time (h)"
+  process_columns: []
+  exclude_columns: []
+
+  chunksize: 25000
+  encoding: utf-8
+  delimiter: ","
+  spectral_name_regex: "(?i)(raman|spectr|wavenumber|wave_number)"

@@ -1,0 +1,55 @@
+# Phase 5 uses frozen Phase 3/4 score tables; no detector fitting.
+phase2_dir: data/features/phase2
+phase3_dir: data/models/phase3
+phase4_dir: data/models/phase4
+output_dir: data/models/phase5
+experiments: [A, B]
+preferred_experiment: B
+threads: 2
+# IDs are stable; one vote per distinct model family.
+core: [common_pca, common_dense, native_svm]
+models:
+  common_pca: {phase: 3, name: common_residual_pca, family: pca}
+  common_dense: {phase: 4, name: dense_autoencoder__common_residual, family: dense}
+  native_svm: {phase: 4, name: one_class_svm__residual, family: svm}
+  raw_dense: {phase: 4, name: dense_autoencoder__raw, family: dense}
+  raw_svm: {phase: 4, name: one_class_svm__raw, family: svm}
+  common_svm: {phase: 4, name: one_class_svm__common_residual, family: svm}
+  native_dense: {phase: 4, name: dense_autoencoder__residual, family: dense}
+  native_pca: {phase: 3, name: residual_pca, family: pca}
+  raw_pca: {phase: 3, name: raw_pca, family: pca}
+  univariate: {phase: 3, name: univariate, family: univariate}
+  recipe: {phase: 3, name: recipe, family: recipe}
+  common_forest: {phase: 4, name: isolation_forest__common_residual, family: forest}
+  native_forest: {phase: 4, name: isolation_forest__residual, family: forest}
+  raw_forest: {phase: 4, name: isolation_forest__raw, family: forest}
+  common_lstm: {phase: 4, name: lstm_autoencoder__common_residual, family: lstm, optional: true}
+  native_lstm: {phase: 4, name: lstm_autoencoder__residual, family: lstm, optional: true}
+calibration:
+  max_episodes_per_100h: 1.0
+  max_alert_row_fraction: 0.01
+  min_coverage: 0.90
+  # Additional persistence after the already persistent component votes.
+  vote_persistence_samples: [1, 3, 5, 10, 20]
+  fusion_persistence_samples: [3, 5]
+  fusion_quantiles: [0.90, 0.95, 0.975, 0.99, 0.995, 0.999]
+  # Leave a nonzero theoretical tail: reject a rank-fusion threshold of 1.
+  min_training_rows: 100
+alarm:
+  clear_samples: 3
+  critical_votes: 3
+  critical_samples: 3
+  # Critical latches until warning clears. Unsupported or discontinuous grid resets state.
+explainability:
+  top_k: 5
+  # All alarms and critical escalations for ensembles; exact same-time PCA/dense
+  # contributions plus SVM training-center replacement sensitivity.
+  svm_counterfactual: true
+selection:
+  # Recipe is a distinct conformance diagnostic, not a general anomaly candidate.
+  exclude: [recipe]
+  # Fixed research screening constraints; applied on own support before ranking
+  # on common support. A final independent simulation is required.
+  max_episodes_per_100h: 1.0
+  max_alert_row_fraction: 0.01
+  min_coverage: 0.90

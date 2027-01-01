@@ -1,0 +1,7 @@
+candidate,metric,lower,upper,clusters
+raw_dense,normal_episodes_per_100h,0.8115942028985508,3.217391304347826,15
+raw_dense,normal_alert_row_fraction,0.005681159420289855,0.053455072463768086,15
+raw_dense,new_event_fraction,0.7916666666666666,1.0,10
+vote_and,normal_episodes_per_100h,0.2311594202898551,1.1014492753623188,15
+vote_and,normal_alert_row_fraction,0.002028985507246377,0.011191304347826071,15
+vote_and,new_event_fraction,0.5833333333333334,0.9411764705882353,10

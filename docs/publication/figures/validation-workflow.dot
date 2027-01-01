@@ -1,0 +1,15 @@
+digraph validation {
+ graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.34, ranksep=.40, fontname="DejaVu Sans", labelloc=t, label="Independent research evaluation: acceptance and next steps", fontsize=20, fontcolor="#10243b"];
+ node [shape=box, style="rounded,filled", color="#b8c8d8", fillcolor="#f1f5f9", fontname="DejaVu Sans", fontsize=11, fontcolor="#10243b", margin=".15,.10"];
+ edge [color="#7187a0", arrowsize=.7, penwidth=1.3, fontname="DejaVu Sans", fontsize=9, fontcolor="#40536a"];
+ cohort [label="25 planned independent batches\nCohort-size check: PASS",fillcolor="#dfeee8"];
+ metric [label="Frozen predictions + separately aligned truth\nPoint metrics + whole-batch bootstrap confidence intervals"];
+ p [label="Primary AE\n18/20 new events • 100% coverage\n1.86 episodes/100 h • 2.62% alert rows\nAggregate + strategy budgets FAIL",fillcolor="#f9ede4",color="#d1a185"];
+ v [label="AND confirmation\n15/20 new events • 100% coverage\n0.61 episodes/100 h • 0.61% alert rows\nOperator frequency budget FAIL",fillcolor="#f9ede4",color="#d1a185"];
+ b [label="Retrospective PCA\n9/10 faulty batches flagged\n5/15 normal batches flagged\nNormal flagging budget FAIL",fillcolor="#f9ede4",color="#d1a185"];
+ result [label="All three overall gates NOT MET\nPromising research prototype; not plant-qualified",fillcolor="#10243b",fontcolor="white",color="#10243b"];
+ preserve [label="Publish V1 with measured limitations\nPreserve models, profile, hashes and cohort"];
+ next [label="V2 research only: diagnose drift and false alarms\nTrain/calibrate on separate data → new independent test"];
+ cohort -> metric; metric -> {p v b}; {p v b} -> result; result -> preserve -> next;
+ {rank=same; p; v; b}
+}

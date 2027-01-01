@@ -1,0 +1,7 @@
+candidate,normal_coverage,fault_coverage,normal_total_batches,normal_monitored_hours,normal_episodes,normal_episodes_per_100h,normal_alert_row_fraction,normal_flagged_batches,fault_total_batches,fault_flagged_batches,total_events,new_episode_events,detected_events,already_active_events,median_latency_detected_hr
+common_pca,0.98844598498,0.996095444685,15,3422,22,0.642898889538,0.00327293980129,10,10,10,21,13,13,0,0.4
+common_dense,0.98844598498,0.996095444685,15,3422,9,0.263004091175,0.00222092343659,5,10,10,21,16,16,0,0.4
+native_svm,0.98844598498,0.996095444685,15,3422,24,0.701344243133,0.00572764465225,11,10,10,21,17,19,2,0.4
+raw_dense,1,1,15,3462,17,0.491045638359,0.00467937608319,9,10,10,21,18,18,0,0.4
+recipe,0.98844598498,0.996095444685,15,3422,0,0,0,0,10,3,21,6,6,0,0.4
+vote_and,0.98844598498,0.996095444685,15,3422,3,0.0876680303916,0.000759789596727,2,10,10,21,13,13,0,0.4

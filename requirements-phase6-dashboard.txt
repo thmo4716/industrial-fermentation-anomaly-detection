@@ -1,0 +1,5 @@
+# Install in a SEPARATE dashboard environment; never upgrade the frozen scoring env.
+streamlit>=1.37,<2
+pandas>=2.2
+pyarrow>=15
+matplotlib>=3.8
