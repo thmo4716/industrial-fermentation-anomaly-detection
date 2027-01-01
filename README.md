@@ -17,6 +17,16 @@ This project builds a complete anomaly detection workflow using [IndPenSim](http
 
 ## 
 
+## Interactive Fermentation Monitoring Dashboard
+
+![Industrial fermentation monitoring and anomaly diagnosis](docs/publication/figures/dashboard-demo.gif)
+
+*Progressive replay of independent fermentation batch 116,
+demonstrating anomaly detection, ensemble alarm escalation,
+and process variable contribution analysis.*
+
+The Streamlit application provides progressive batch replay, anomaly detection, ensemble confirmation, process diagnostics, and retrospective batch assessment.
+
 ## Results at a glance — independent simulated campaign
 
 |Metric|Primary dense AE|AND confirmation|Recipe diagnostic|
@@ -54,19 +64,6 @@ The channels were complementary: 13 events detected by both, five by the primary
 * **Completed-batch assessment:** retrospective PCA using 11 domain-derived features, never an input to real-time decisions.
 * **Explainability:** ranked PCA T²/SPE, reconstruction-error contributions, local SVM sensitivity and physical golden-batch deviations. Contributions are diagnostic clues, not validated root causes.
 * **Deployment:** immutable artifact manifests, pointwise/prefix-causal inference, alarm persistence, batch boundaries and missing-support handling.
-
-
-
-## Interactive Fermentation Monitoring Dashboard
-
-
-![Industrial fermentation monitoring and anomaly diagnosis](docs/publication/figures/dashboard-demo.gif)
-
-*Progressive replay of independent fermentation batch 116,
-demonstrating anomaly detection, ensemble alarm escalation,
-and process variable contribution analysis.*
-
-The Streamlit application provides progressive batch replay, anomaly detection, ensemble confirmation, process diagnostics, and retrospective batch assessment.
 
 ## Online Anomaly Detection
 
